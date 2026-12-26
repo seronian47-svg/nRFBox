@@ -24,7 +24,7 @@ jobs:
           cp -r "nRFBox Classic" /tmp/nRFBoxClassic
           mv "/tmp/nRFBoxClassic/nRFBox Classic.ino" /tmp/nRFBoxClassic/nRFBoxClassic.ino
           sed -i 's/SSD1306/SH1106/g' /tmp/nRFBoxClassic/*.h /tmp/nRFBoxClassic/*.cpp /tmp/nRFBoxClassic/*.ino
-          arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M --output-dir build /tmp/nRFBoxClassic
+          arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M --build-property compiler.c.elf.extra_flags=-Wl,--allow-multiple-definition --output-dir build /tmp/nRFBoxClassic
           ls -la build
       - uses: actions/upload-artifact@v4
         with:
