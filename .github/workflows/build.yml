@@ -26,7 +26,15 @@ jobs:
           sed -i 's/SSD1306/SH1106/g' /tmp/nRFBoxClassic/*.h /tmp/nRFBoxClassic/*.cpp /tmp/nRFBoxClassic/*.ino
           arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M --build-property compiler.c.elf.extra_flags=-Wl,--allow-multiple-definition --output-dir build /tmp/nRFBoxClassic
           ls -la build
+      - name: Merge bin
+        run: |
+          pip install esptool
+          BOOT_APP0=$(find ~/.arduino15 -name boot_app0.bin | head -1)
+          esptool.py --chip esp32 merge_bin -o nRFBoxClassic-SH1106-merged.bin --flash_mode dio --flash_freq 80m --flash_size 4MB 0x1000 build/nRFBoxClassic.ino.bootloader.bin 0x8000 build/nRFBoxClassic.ino.partitions.bin 0xe000 "$BOOT_APP0" 0x10000 build/nRFBoxClassic.ino.bin
+          ls -la *.bin
       - uses: actions/upload-artifact@v4
         with:
           name: nrfbox-classic-sh1106
-          path: build/*.bin
+          path: |
+            nRFBoxClassic-SH1106-merged.bin
+            build/*.bin
