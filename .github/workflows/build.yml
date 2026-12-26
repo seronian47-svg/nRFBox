@@ -21,7 +21,9 @@ jobs:
           arduino-cli lib install RF24
       - name: Compile
         run: |
-          arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M --output-dir build "nRFBox Classic"
+          cp -r "nRFBox Classic" /tmp/nRFBoxClassic
+          mv "/tmp/nRFBoxClassic/nRFBox Classic.ino" /tmp/nRFBoxClassic/nRFBoxClassic.ino
+          arduino-cli compile --fqbn esp32:esp32:esp32:PartitionScheme=min_spiffs,FlashSize=4M --output-dir build /tmp/nRFBoxClassic
           ls -la build
       - uses: actions/upload-artifact@v4
         with:
